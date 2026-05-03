@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WA BOT PANEL</title>
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+
+<h2>WhatsApp Bot Deploy</h2>
+
+<button onclick="start()">GET PAIR CODE</button>
+
+<h3 id="code">Waiting...</h3>
+
+<script>
+function start(){
+    fetch('/start', {method:'POST'});
+    setInterval(getCode, 2000);
+}
+
+function getCode(){
+    fetch('/code')
+    .then(res=>res.text())
+    .then(data=>{
+        document.getElementById("code").innerText = data;
+    });
+}
+</script>
+
+</body>
+</html>
